@@ -1,5 +1,19 @@
 Phpactor proposes to use a two-way RPC protocol in order to interact with the editor:
 
+Requests are sent to Phpactor through `stdin`, and responses over `stdout`.
+
+Example:
+
+```
+$ echo '{"handler": "hello.world", "parameters": {"name": "Daniel"}}' | phpactor rpc 
+{
+    "handler": "show_message",
+    "parameters": {
+        "message": "Hello Daniel!"
+    }
+}
+```
+
 ## Request and Response
 
 The request **to** Phpactor looks like this:
@@ -40,8 +54,6 @@ The fields are definied as follows:
 - **parameters**: Parameters for the handler.
 - **modified_files**: List of files that were modified by Phpactor.
 - **messages**: User messges with the following error levels `info`, `warning`, `error`
-
-Requests are _sent_ to Phpactor over `stdin`, and responses over `stdout`.
 
 ## Examples
  
