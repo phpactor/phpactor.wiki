@@ -1,4 +1,4 @@
-Phpactor uses a two-way RPC protocol in order to interact with the editor:
+Phpactor proposes to use a two-way RPC protocol in order to interact with the editor:
 
 ## Request
 
