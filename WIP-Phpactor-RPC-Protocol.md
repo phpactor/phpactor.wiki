@@ -1,4 +1,4 @@
-Phpactor proposes to use a two-way RPC protocol in order to interact with the editor:
+Phpactor proposes to use a two-way RPC protocol in order to interact with the editor.
 
 ## Communication Channel
 
@@ -7,38 +7,50 @@ Requests are sent to Phpactor through `stdin`, and responses over `stdout`.
 Example:
 
 ```bash
-$ echo '{"handler": "hello.world", "parameters": {"name": "Daniel"}}' | phpactor rpc 
+$ echo '[{"command": "hello:world", "arguments": {"name": "Daniel"}}]' | phpactor rpc 
 {
-    "handler": "show_message",
-    "parameters": {
+    "invoke": "show_message",
+    "arguments": {
         "message": "Hello Daniel!"
     }
 }
 ```
+
+Above we pass a JSON string to the Phpactor `rpc` command, which will redirect to the named command and return a JSON resonse.
+
+The JSON response tells the editor to invoke (the imaginary) `show_message` procedure with the given parameters.
 
 ## Request and Response
 
 The request **to** Phpactor looks like this:
 
 ```javascript
-{
-    "handler": "<handler name>",
-    "parameters": {
-        "param1": "<mixed parameter value"
-        "param2": "..."
-    },
-}
+[
+    {
+        "command": "command:name",
+        "arguments": {
+            "param1": "<mixed parameter value"
+            "param2": "..."
+        },
+        "options": {
+        }
+    }
+]
 ```
 
-The response **from** Phpactor is similar but has extra fields:
+Note that it is an _array_ of commands.
+
+The response **from** phpactor looks like this:
 
 ```javascript
 {
-    "handler": "<handler name>",
-    "parameters": {
-        "param1": "<mixed parameter value"
-        "param2": "..."
-    },
+    "actions": [{
+        "action": "<handler name>",
+        "parameters": {
+            "param1": "<mixed parameter value"
+            "param2": "..."
+        }
+    }],
     "modified_files": [],
     "messages": [
         {
@@ -52,8 +64,9 @@ The response **from** Phpactor is similar but has extra fields:
 
 The fields are definied as follows:
 
-- **handler**: Name of the entity which will process the request processor.
-- **parameters**: Parameters for the handler.
+- **actions**: List of actions to perform in the editor.
+    - **action**: Name of action to perform
+    - **parameters**: Parameters for the handler.
 - **modified_files**: List of files that were modified by Phpactor.
 - **messages**: User messges with the following error levels `info`, `warning`, `error`
 
@@ -64,7 +77,7 @@ The fields are definied as follows:
 Discover what actions are available for a given context:
 
 ```bash
-$ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/path/to/file.php"}}' | phpactor rpc 
+$ echo '[{"command": "offset:actions", "arguments": {"offset": 1234, "class": "/path/to/file.php"}}]' | phpactor rpc 
 ```
 
 The member at 1234 is a class reference:
@@ -74,17 +87,17 @@ Response:
 
 ```javascript
 {
-    "handler": "handler_choice",
+    "action": "choose_command",
     "parameters": {
-        "choices": {
-            "offset.goto_definition": {
+        "commands": {
+            "offset:goto_definition": {
                 "title": "Goto definition",
                 "arguments": {
                     "offset": { "type": "hidden", "value": 1234 },
                     "class": { "type": "hidden", "value": "/path/to/file.php" }
                 }
             },
-            "offset.inflect": {
+            "offset:inflect": {
                 "title": "Inflect class",
                 "arguments": {
                     "offset": { "type": "hidden", "value": 1234 },
@@ -96,7 +109,7 @@ Response:
 }
 ```
 
-Above the editor will invoke its `handler_choice` handler, which will ask the user to select a handler (e.g. `goto definition`). The editor will then see if any of the `arguments` require input from the user before sending an RPC request to Phpactor as seen in the next section.
+Above the editor will invoke its `choose_command` action, which will ask the user to select a command (e.g. `offset:goto definition`). The editor will then see if any of the `arguments` require input from the user before sending an RPC request to Phpactor as seen in the next section.
 
 ### Goto definition
 
