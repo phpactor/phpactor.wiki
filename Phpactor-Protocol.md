@@ -10,8 +10,10 @@ Discover what actions are available for a given context.
 ### Goto definition
 
 ```
-$ echo '{"action": "offset_actions", "offset": 1234, "path": "/path/to/file.php"}' | phpactor rpc 
+$ echo '{"action": "offset.actions", "offset": 1234, "class": "/path/to/file.php"}' | phpactor rpc 
 ```
+
+The member at 1234 is a class reference:
 
 ```
 {
@@ -20,10 +22,12 @@ $ echo '{"action": "offset_actions", "offset": 1234, "path": "/path/to/file.php"
         "action": {
             "type": "choice",
             "choices": {
-                "context_goto_definition": {},
+                "goto_definition": {},
                 "context_inflect": {},
             }
         }
+        "offset": { "type": "hidden", "value": 1234 },
+        "class": { "type": "hidden", "value": "/path/to/file.php" }
     }
 }
 ```
