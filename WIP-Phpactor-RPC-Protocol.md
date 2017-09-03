@@ -1,6 +1,6 @@
 Phpactor proposes to use a two-way RPC protocol in order to interact with the editor:
 
-## Request
+## Request and Response
 
 The request **to** Phpactor looks like this:
 
