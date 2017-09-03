@@ -2,7 +2,7 @@ Phpactor proposes to use a two-way RPC protocol in order to interact with the ed
 
 ## Request
 
-The request looks like this:
+The request **to** Phpactor looks like this:
 
 ```javascript
 {
@@ -14,7 +14,7 @@ The request looks like this:
 }
 ```
 
-A response, is similar but has extra fields:
+The response **from** Phpactor is similar but has extra fields:
 
 ```javascript
 {
