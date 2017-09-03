@@ -1,16 +1,62 @@
-In order for editors to communicate with Phpactor there should be a standard protocol.
+Phpactor uses a two-way RPC protocol in order to interact with the editor:
 
-Phpaactor is _not_ a long running process and maintains no state.
+## Request
 
+The request looks like this:
 
-## Discovery
+```javascript
+{
+    "handler": "<handler name>",
+    "parameters": {
+        "param1": "<mixed parameter value"
+        "param2": "..."
+    },
+}
+```
+
+A response, is similar but has extra fields:
+
+```javascript
+{
+    "handler": "<handler name>",
+    "parameters": {
+        "param1": "<mixed parameter value"
+        "param2": "..."
+    },
+    "modified_files": [],
+    "messages": [
+        {
+            "message": "Foobar",
+            "type": "info"
+        }
+    ]
+        
+}
+```
+
+The fields are definied as follows:
+
+- **handler**: Name of the entity which will process the request processor.
+- **parameters**: Parameters for the handler.
+- **modified_files**: List of files that were modified by Phpactor.
+- **messages**: User messges with the following error levels `info`, `warning`, `error`
+
+Requests are _sent_ to Phpactor over `stdin`, and responses over `stdout`.
+
+## Examples
+ 
+### Action discovery
 
 Discover what actions are available for a given context.
+
+```
+$ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/path/to/file.php"}}' | phpactor rpc 
+```
 
 ### Goto definition
 
 ```
-$ echo '{"action": "offset.actions", "offset": 1234, "class": "/path/to/file.php"}' | phpactor rpc 
+$ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/path/to/file.php"}}' | phpactor rpc 
 ```
 
 The member at 1234 is a class reference:
