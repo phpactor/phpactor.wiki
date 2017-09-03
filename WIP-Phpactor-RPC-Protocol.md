@@ -131,34 +131,29 @@ $ echo '{"handler": "inflect.choices", "class": "Foobar" }' | phpactor rpc
 {
     "handler": "handler_choice",
     "parameters": {
-        "fields": {
-            "handler": {
-                "type": "choice",
-                "choices": {
-                    "inflect.interface": {
-                        "name": "Inflect interface from class",
-                        "arguments": {
-                            "class": {
-                                "type": "hidden",
-                                "value": "Foobar"
-                            },
-                            "target_class": {
-                                "type": "class",
-                                "default": "Foobar"
-                            }
-                        }
+        "choices": {
+            "inflect.interface": {
+                "name": "Inflect interface from class",
+                "arguments": {
+                    "class": {
+                        "type": "hidden",
+                        "value": "Foobar"
+                    },
+                    "target_class": {
+                        "type": "class",
+                        "default": "Foobar"
                     }
-                    "inflect.phpunit_test_case": {
-                        "name": "Inflect PHPUnit Test Case from class",
-                        "arguments": {
-                            "class": {
-                                "type": "hidden",
-                                "value": "Foobar"
-                            },
-                            "target_class": {
-                                "type": "class"
-                            }
-                        }
+                }
+            }
+            "inflect.phpunit_test_case": {
+                "name": "Inflect PHPUnit Test Case from class",
+                "arguments": {
+                    "class": {
+                        "type": "hidden",
+                        "value": "Foobar"
+                    },
+                    "target_class": {
+                        "type": "class"
                     }
                 }
             }
