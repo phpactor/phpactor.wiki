@@ -61,7 +61,7 @@ $ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/
 
 The member at 1234 is a class reference:
 
-```
+```javascript
 {
     "handler": "choice",
     "parameters": {
@@ -82,7 +82,7 @@ The member at 1234 is a class reference:
 $ echo '{"action": "offset.goto_definition"}' | phpactor rpc
 ```
 
-```
+```javascript
 {
     "handler": "goto_file",
     "parameters": {
@@ -99,7 +99,7 @@ $ echo '{"action": "offset.goto_definition"}' | phpactor rpc
 $ echo '{"action": "inflect.choices", "class": "Foobar" }' | phpactor rpc
 ```
 
-```
+```javascript
 {
     "handler": "rpc_get_arguments",
     "parameters": {
@@ -127,7 +127,7 @@ $ echo '{"action": "inflect.choices", "class": "Foobar" }' | phpactor rpc
 $ echo '{"action": "inflect.interface", "class": "Foobar", "target_class": "/path/to/Tests/FoobarTest"}' | phpactor rpc
 ```
 
-```
+```javascript
 {
     "handler": "goto_file",
     "parameters": {
