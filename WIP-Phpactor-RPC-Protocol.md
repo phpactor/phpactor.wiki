@@ -6,7 +6,7 @@ Requests are sent to Phpactor through `stdin`, and responses over `stdout`.
 
 Example:
 
-```
+```bash
 $ echo '{"handler": "hello.world", "parameters": {"name": "Daniel"}}' | phpactor rpc 
 {
     "handler": "show_message",
@@ -63,7 +63,7 @@ The fields are definied as follows:
 
 Discover what actions are available for a given context:
 
-```
+```bash
 $ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/path/to/file.php"}}' | phpactor rpc 
 ```
 
@@ -123,7 +123,7 @@ Above we see a simpler response. The editor will call its `goto_file` handler wi
 ### Inflect Class
 
 
-```
+```bash
 $ echo '{"handler": "inflect.choices", "class": "Foobar" }' | phpactor rpc
 ```
 
@@ -136,7 +136,7 @@ $ echo '{"handler": "inflect.choices", "class": "Foobar" }' | phpactor rpc
                 "type": "choice",
                 "choices": {
                     "inflect.interface": {
-                        "name": Inflect interface from class",
+                        "name": "Inflect interface from class",
                         "arguments": {
                             "class": {
                                 "type": "hidden",
@@ -149,7 +149,7 @@ $ echo '{"handler": "inflect.choices", "class": "Foobar" }' | phpactor rpc
                         }
                     }
                     "inflect.phpunit_test_case": {
-                        "name": Inflect PHPUnit Test Case from class",
+                        "name": "Inflect PHPUnit Test Case from class",
                         "arguments": {
                             "class": {
                                 "type": "hidden",
@@ -169,7 +169,7 @@ $ echo '{"handler": "inflect.choices", "class": "Foobar" }' | phpactor rpc
 
 The `handler_choice` handler is now passed a slightly more complicated argument. If the user selects `Inflect interface from class` then they will be prompted for a `target_class`. As an example an imaginary `class` prompter from the editor.
 
-```
+```bash
 $ echo '{"handler": "inflect.interface", "parameters": { "class": "Foobar", "target_class": "/path/to/Tests/FoobarTest"}}' | phpactor rpc
 ```
 
