@@ -130,7 +130,7 @@ $ echo '{"handler": "inflect.choices", "class": "Foobar" }' | phpactor rpc
 }
 ```
 
-User chose `inflect_interface`:
+User chose `inflect_interface` and provided a class name:
 
 ```
 $ echo '{"handler": "inflect.interface", "parameters": { "class": "Foobar", "target_class": "/path/to/Tests/FoobarTest"}}' | phpactor rpc
