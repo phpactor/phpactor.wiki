@@ -47,13 +47,7 @@ Requests are _sent_ to Phpactor over `stdin`, and responses over `stdout`.
  
 ### Action discovery
 
-Discover what actions are available for a given context.
-
-```
-$ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/path/to/file.php"}}' | phpactor rpc 
-```
-
-### Goto definition
+Discover what actions are available for a given context:
 
 ```
 $ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/path/to/file.php"}}' | phpactor rpc 
@@ -61,26 +55,37 @@ $ echo '{"handler": "offset.actions", "parameters": {"offset": 1234, "class": "/
 
 The member at 1234 is a class reference:
 
+Response:
+
+
 ```javascript
 {
     "handler": "choice",
     "parameters": {
-        "action": {
+        "handler": {
             "type": "choice",
             "choices": {
-                "goto_definition": {},
-                "context_inflect": {},
+                "offset.goto_definition": {},
+                "offset.inflect": {},
             }
+        },
+        "handler_parameters": {
+            "offset": { "type": "hidden", "value": 1234 },
+            "class": { "type": "hidden", "value": "/path/to/file.php" }
         }
-        "offset": { "type": "hidden", "value": 1234 },
-        "class": { "type": "hidden", "value": "/path/to/file.php" }
     }
 }
 ```
 
+### Goto definition
+
+Request:
+
 ```
-$ echo '{"action": "offset.goto_definition"}' | phpactor rpc
+$ echo '{"handler": "offset.goto_definition", "parameters": {"offset": 1234, "class": "/path/to/file.php" }' | phpactor rpc
 ```
+
+Response:
 
 ```javascript
 {
@@ -92,40 +97,46 @@ $ echo '{"action": "offset.goto_definition"}' | phpactor rpc
 }
 ```
 
-### Inflect
+### Inflect Class
 
 
 ```
-$ echo '{"action": "inflect.choices", "class": "Foobar" }' | phpactor rpc
+$ echo '{"handler": "inflect.choices", "class": "Foobar" }' | phpactor rpc
 ```
 
 ```javascript
 {
-    "handler": "rpc_get_arguments",
+    "handler": "handler_choice",
     "parameters": {
         "fields": {
-            "action": {
+            "handler": {
                 "type": "choice",
                 "choices": {
                     "inflect.interface": {},
                     "inflect.phpunit_test_case": {},
                 }
             },
-            "class": {
-                "type": "hidden",
-                "value": "Foobar"
-            },
-            "target_class": {
-                "type": "class"
+            "handler_parameters": {
+                "class": {
+                    "type": "hidden",
+                    "value": "Foobar"
+                },
+                "target_class": {
+                    "type": "class"
+                }
             }
         }
     }
 }
 ```
 
+User chose `inflect_interface`:
+
 ```
-$ echo '{"action": "inflect.interface", "class": "Foobar", "target_class": "/path/to/Tests/FoobarTest"}' | phpactor rpc
+$ echo '{"handler": "inflect.interface", "parameters": { "class": "Foobar", "target_class": "/path/to/Tests/FoobarTest"}}' | phpactor rpc
 ```
+
+Response:
 
 ```javascript
 {
